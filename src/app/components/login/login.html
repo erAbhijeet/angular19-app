@@ -1,0 +1,45 @@
+      <!-- Login Form -->
+    <div class="card">
+        <h2>Login Form</h2>
+
+            <!-- Login / Signup-->
+        <div class="login_register">
+            <a href="" class="login" target="blank">Login</a>
+            <a href="" class="register" target="blank">Signup</a>
+        </div>
+
+            <!-- Login Controls -->
+        <form class="form" [formGroup]="loginForm" >
+            <input type="text" placeholder="Username" formControlName="username" class="Username">
+            @if(loginForm.get('username')?.invalid && (loginForm.get('username')?.dirty || loginForm.get('username')?.touched)){
+            <div class="text-danger">
+                @if(loginForm.get('username')?.errors?.['required']){<div>Username is required.</div>}
+                @if(loginForm.get('username')?.errors?.['minlength']){<div>Username must be at least 5 characters.</div>}
+             </div>  
+            }
+            <input type="password" placeholder="Password" class="pass" formControlName="password">
+            @if(loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)){
+            <div class="text-danger">
+                @if(loginForm.get('password')?.errors?.['required']){<div>Password is required.</div>}
+                @if(loginForm.get('password')?.errors?.['minlength']){<div>Password must be at least 5 characters.</div>}
+             </div>  
+            }
+            
+             <!-- BUTTON LOGIN -->
+            
+        </form>
+<button type="button" class="login_btn" (click)="onLoginClick()" [disabled]="!loginForm.valid" >Login</button>
+            <!-- Forgot password ? -->
+        <a href="#" class="fp">Forgot password?</a>
+
+            
+
+            <!-- Singup CARD -->
+        <div class="footer_card">
+        <p>Not a member?</p>
+        <a href="#">Singup now</a>
+        </div>
+    </div>
+
+    
+        

@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="angulartemplates">Angular Templates</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="templateforms">Templates Forms</a>
+        </li>       
+        <li class="nav-item">
+          <a class="nav-link" routerLink="reactiveforms">Reactive Forms</a>
+        </li> 
+        <li class="nav-item">
+          <a class="nav-link" routerLink="observablesandrxjs">Observables And RxJS</a>
+        </li>
+        <li>
+          <select name="role" [(ngModel)]="SelectedRole" (ngModelChange)="onRoleChange($event)">
+            <option value="admin">Admin</option>
+            <option value="guest">guest</option>
+          </select>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" (click)="onLogOut()">Log Out</a>
+        </li> 
+      </ul>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>

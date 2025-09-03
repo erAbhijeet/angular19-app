@@ -1,0 +1,111 @@
+<div class="container">
+    <p>observables-and-rx-js works!</p>
+    <div class="row">
+        <h3>Example of observable and observer; Next async calling on single click event and subscribing data in observer.</h3>
+        <div class="col-6">
+            <button (click)="GetObservable_AsyncData()">Get Observable Data</button>
+        </div>
+        <div class="col-6">
+            <div class="data-list" *ngFor="let x of data">
+                {{x}}
+            </div>
+        </div>        
+    </div>
+    
+    <hr>
+    
+    <div class="row">
+        <div class="col-3">
+            <p>Search user by Name</p>
+            <input type="text" placeholder="Search User" [formControl]="txtUserSearch">
+        </div>
+        <div class="col-3">
+            @for(user of searchedUser; track user.id){
+                <li>{{user.fullName}}</li>
+            }            
+        </div>
+        <div class="col-3">
+            <p>Search Department by Parent Id e.g.-> 12533, 12601, 12834, 13265</p>
+            
+            <input type="text" [(ngModel)]="Departmentid" placeholder="enter parent id"> 
+
+            @for(dep of objDepartment; track dep.childDeptId){
+                <li>{{dep.departmentName}}</li>
+            }
+        </div>
+        <div class="col-3">
+            <button (click)="onDepartmentClick(Departmentid)">Get Department</button>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-6">
+            <h3>Fork-Join</h3>
+            <p>Array of Observables -  Collection of multiple observables Array.</p>
+            <p><b>Pros</b> Multiple observables can be called by single subscriber </p>
+            <p><b>Corns</b> If anyone observable fails it returns error; give will subscribe only all observables returns success.</p>
+        </div>
+        <div class="col-6">
+            @for(item of ObjForkJoin; track item){
+                <p>{{item}}</p>
+            }
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-6">
+            <h3>SwitchMap</h3>
+            <p>Cancel the previous subscribe only focus on latest Observables.</p>
+            <h6>open network tab to verify.</h6>
+        </div>
+        <div class="col-3">
+            <p>Search Department by Parent Id e.g.-> 12533, 12601, 12834, 13265</p>
+            <input type="text" placeholder="enter parent dep id" [formControl]="SwitchMapSearch">
+        </div>
+        <div class="col-3">
+           <li>Department Name: {{SwitchMapData.departmentName}}</li> 
+           <li>Department Id: {{SwitchMapData.childDeptId}}</li>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-6">
+            <h3>mergeMap</h3>
+            <p>unlick switchMap, it allows all observables to complete the emiting; it subscribe asynconuslly</p>
+        </div>
+         <div class="col-6">
+            <h3>concatMap</h3>
+            <p>It allows all observables to complete the emiting; it in synconous order; it wait for previous observable to complete their subscribe</p>
+        </div>
+        <div class="col-6">
+            <h3>exhaustMap </h3>
+            <p></p>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <h3>Subject & Types of Subject</h3>
+        <p>A Subject is a special type of Observable which shares a single execution path among observers.</p>
+        <div class="col-3">
+           <li><b>Subject</b>: No initial value or replay behavior. Subscribe value only for dom loded components</li>           
+           <b>Example: </b><p> Selected Role : <i>{{SelectedRole}}</i></p>
+            
+        </div>
+        <div class="col-3">
+             <li><b>Behavior Subject: </b> Requires an initial value and emits its current value (last emitted item) to new subscribers.</li>           
+             <b>Example: </b><p> Selected Role : <i>{{BehaviorSubRole}}</i></p>
+        </div> 
+        <div class="col-3">
+             <li><b>Async Subject : </b> Emits latest value to observers upon completion.</li>           
+             <b>Example: </b><p> </p>
+        </div> 
+         <div class="col-3">
+             <li><b>Replay Subject : </b> Emits specified number of last emitted values (a replay) to new subscribers.</li>           
+             <b>Example: </b><p> </p>
+        </div> 
+                
+    </div>
+    <hr>
+    
+    
+</div>

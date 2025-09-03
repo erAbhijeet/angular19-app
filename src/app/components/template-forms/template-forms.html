@@ -1,0 +1,196 @@
+<div class="container">
+    <p>template-forms works!  Subject Role : <i>{{SelectedRole}}</i> ;Behavior Subject Role : <i>{{BehaviorSubRole}}</i></p>
+
+    <div class="container mt-5">
+      <div class="row">
+        <!-- Data Table -->
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header p-3">
+              <div class="row">
+                <div class="col-6">
+                  <h4>Complaint Users</h4>
+                </div>
+                <div class="col-6 text-end">
+                  <button class="btn btn-success mb-3" (click)="AddNewUser()">Add New User</button>
+                </div>
+              </div>              
+            </div>
+            <div class="card-body">              
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email Id</th>
+                    <th>Actions</th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let user of ComplaintUsers; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ user.userName }}</td>
+                    <td>{{ user.emailId }}</td>
+                    <td>
+                      <button class="btn btn-warning btn-sm" (click)="EditComplaintUsers(user)">Edit</button>
+                      <button class="btn btn-danger btn-sm" (click)="DeleteComplaintUsers(user.userId)">Delete</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add/Edit Panel -->
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header">
+              @if(arrComplaint.userId == 0){<h4>Add User</h4>}@else{<h4>Edit User</h4>}
+            </div>
+            <div class="card-body">
+              <form >
+                <div class="form-group">
+                  <label for="userName">User Name</label>
+                  <input type="text" id="userName" [(ngModel)]="arrComplaint.userName" class="form-control"  name="userName" required />
+                </div>
+                <div class="form-group">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName" [(ngModel)]="arrComplaint.fullName" class="form-control"  name="fullName" required />
+                </div>
+                <div class="form-group">
+                  <label for="emailId">Email Id</label>
+                  <input type="text" id="emailId" [(ngModel)]="arrComplaint.emailId" class="form-control"  name="emailId" required />
+                </div>
+                <div class="form-group">
+                  <label for="role">Role</label>
+                  <input type="text" id="role" [(ngModel)]="arrComplaint.role" class="form-control"  name="role" required />
+                </div>
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <input type="password" id="password" [(ngModel)]="arrComplaint.password" class="form-control"  name="password" required />
+                </div>   
+                @if(arrComplaint.userId == 0){
+                 <button type="submit" class="btn btn-primary mt-3" (click)="CreateNewComplaintUser()">
+                  Save
+                </button> 
+                }@else{
+                  <button type="submit" class="btn btn-primary mt-3" (click)="UpdateComplaintUser()">
+                  Update
+                </button>
+                }                
+                
+                <button type="button" class="btn btn-danger mt-3">
+                  Cancel
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <h2>Fetch all Post list</h2>
+    <div class="row">
+      <div class="col-2">
+        <input type="button" value="Get all Post" (click)="GetAllPost()">
+        
+      </div>
+      <div class="col-10">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <td>id</td>
+              <td>userId</td>
+              <td>title</td>
+              <td>body</td>
+            </tr>
+          </thead>
+          <tbody>
+            @for(post of objAllPost; track $index){
+              <tr>
+                <td>{{post.id}}</td>
+                <td>{{post.userId}}</td>
+                <td>{{post.title}}</td>
+                <td>{{post.body}}</td>
+            </tr>
+          }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+<hr>
+
+    <h2>Registration Form</h2>
+    <form class="row g-3 needs-validation" novalidate>
+      <div class="col-md-4">
+        <label for="validationCustom01" class="form-label">First name</label>
+        <input type="text" [(ngModel)]="objRegistration.fName" name="fName" class="form-control" id="validationCustom01" value="Mark" required>
+        <div class="valid-feedback">
+          Looks good!
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label for="validationCustom02" class="form-label">Last name</label>
+        <input type="text" [(ngModel)]="objRegistration.lName" name="lName" class="form-control" id="validationCustom02" value="Otto" required>
+        <div class="valid-feedback">
+          Looks good!
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label for="validationCustomUsername" class="form-label">Username</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text" id="inputGroupPrepend">@</span>
+          <input type="text" [(ngModel)]="objRegistration.userName" name="userName" class="form-control" id="validationCustomUsername" aria-describedby="inputGroupPrepend" required>
+          <div class="invalid-feedback">
+            Please choose a username.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label for="validationCustom03" class="form-label">City</label>
+        <input type="text" [(ngModel)]="objRegistration.city" name="city" class="form-control" id="validationCustom03" required>
+        <div class="invalid-feedback">
+          Please provide a valid city.
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label for="validationCustom04" class="form-label">State</label>
+        <select class="form-select" [(ngModel)]="objRegistration.state" name="state" id="validationCustom04" required>
+          <option selected value="0">Select State</option>
+          <option *ngFor="let state of arrState">{{state}}</option>
+        </select>
+        <div class="invalid-feedback">
+          Please select a valid state.
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label for="validationCustom05" class="form-label">Zip</label>
+        <input type="text" class="form-control" [(ngModel)]="objRegistration.zip" name="zip" id="validationCustom05" required>
+        <div class="invalid-feedback">
+          Please provide a valid zip.
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" [(ngModel)]="objRegistration.isTermChecked" name="isTermChecked" type="checkbox" value="" id="invalidCheck" required>
+          <label class="form-check-label" for="invalidCheck">
+            Agree to terms and conditions
+          </label>
+          <div class="invalid-feedback">
+            You must agree before submitting.
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit" (click)="SubmitRegistrationForm()">Submit form</button>
+      </div>
+    </form>
+    <hr>
+
+    
+
+</div>

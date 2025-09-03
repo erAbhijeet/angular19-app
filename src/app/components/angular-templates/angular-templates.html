@@ -1,0 +1,182 @@
+<p>Angular-templates</p>
+<div class="row">
+    <div class="col-6 bg-success p-3">
+        <h3>One Way Binding</h3>
+        <div class="row">
+            <div class="col-6 bg-danger p-3">
+                <h6>TS to HTML</h6>
+                <br>
+                <li>Interpolation</li>
+                Name: {{firstName}} {{lastName}}<br>
+                City: {{City}}
+                <input type="text" value="{{City}}">
+                <br><br>
+                <li>Property Binding</li>
+                <input type="text" placeholder="{{cityPlaceholder}}" [value]="City">
+                <div [class]="customDivClass"> Div class binding</div>
+                
+            </div>
+            <div class="col-6 bg-info p-3">
+                <h6>HTML to TS</h6>
+                <br>
+                 <li>Event Binding</li>
+                 <br><br>
+
+                 <input type="button" class="bg-success" value="Admin!" (click)="showMessage('firstName')">
+                 <input type="button" class="bg-danger" value="User!" (click)="showMessage(11111,'lastName')">
+                <br><br>
+                <select name="City" id="City" (change)="onCityChange()">
+                    <option >Varanasi</option>
+                    <option value="Chennai" >Chennai</option>
+                    <option >Mumbai</option>
+                    <option >Pune</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 bg-warning p-3">
+        <h3>Two Way Binding</h3>
+        <li>ngModel Directives</li>
+                 <br>
+            <div class="col-6">
+                <label>Using City textbox:</label><input type="text"  [(ngModel)]="City">
+            </div>
+            <br>
+            <div class="col-6">
+                <label>Using Checkbox : </label>
+                <input type="checkbox" [(ngModel)]=isActive > - {{isActive}}
+            </div>    
+    </div>
+</div>
+<div class="row">
+    <div class="col-6 bg-warning p-3">  
+        <h3>Structural Directives</h3>
+        <li>CommonModule - ngIf</li>
+        <br>
+        <h6>1. Show/Hide Div on button click</h6>
+        <div class="row">
+            <div class="col-3">
+                <input type="button" value="Show Div" (click)="ShowHideDiv(true)">
+            </div>
+            <div class="col-3">
+                <input type="button" value="Hide Div" (click)="ShowHideDiv(false)">
+            </div>
+            <div class="col-6 bg-info" *ngIf=isActive>
+                Show/Hide Div example 1
+            </div>
+        </div>
+        <br>
+        <h6>2. Using Textbox - Hide Div if both values are not same</h6>
+        <div class="row">
+            <div class="col-12 bg-info" *ngIf="num1 == num2">
+                Show/Hide Div example 2
+            </div>
+            <div class="col-6">
+                <input type="number" placeholder="number 1" [(ngModel)]="num1">
+            </div>
+            <div class="col-6">
+                <input type="number" placeholder="number 2" [(ngModel)]="num2">
+            </div>            
+        </div>
+        <h6>3. Practical senario: Using Dropdown change- show textbox on other selection </h6>
+        <div class="row">
+            <div class="col-6">
+                <select name="City" id="City" [(ngModel)]="SelectedCity">
+                        <option value="Varanasi">Varanasi</option>
+                        <option value="Chennai" >Chennai</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-6" *ngIf="SelectedCity == 'Other'">
+                <input type="text" placeholder="enter your city">
+            </div>
+        </div>
+
+        <li>CommonModule - ngFor using Interpolation</li>
+        <div class="row">
+            <div class="col-3">
+                <select name="" id="" >
+                    <option *ngFor="let state of arrState">{{state}}</option>
+                </select>
+            </div>
+            
+        </div>
+
+        <li>Realcase senario bind JSON in table - ngFor & ngIf using Interpolation</li>
+        <div class="row">
+            <table class="border">
+                <thead class="border">
+                    <tr>
+                        <td>Sr.No.</td>
+                        <td>Name</td>
+                        <td>City</td>
+                        <td>Salary</td>
+                        <td>Active User</td>
+                    </tr>
+                </thead>
+                <tbody class="border">
+                    <tr *ngFor="let emp of arrEmployeList; let sr = index" class="border">
+                        <td>{{sr +1}}</td>
+                        <td>{{emp.name}}</td>
+                        <td>{{emp.city}}</td>
+                        <td>{{emp.salary}}</td>
+                        <td>
+                            
+                            <p *ngIf="emp.isActive == true">Employe is Active</p>
+                            <p *ngIf="emp.isActive == false">Employe is De-Active</p>
+                            
+                            
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <div class="col-6 bg-success p-3">
+        <h3>Un-Structural Directives</h3>
+        <li>Attribute Directives - ngClass & ngStyle</li>
+
+        <div class="row">
+            <div class="col-12" [ngClass]="classPrimary">
+                1. This backgroung class applyied dynamically using ngClass
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <h6>2. Change div class by changing textbox value</h6>
+            <br>
+            <div class="col-6">
+                <input type="text" [(ngModel)]=classSecondary placeholder="Add your class">       
+            </div>
+            <div class="col-6" [ngClass]="classSecondary">
+                 Dynamic Class Div         
+            </div>      
+        </div>
+        <br> 
+        <div class="row">
+            <h6>3. Change div class on button click </h6>
+            <div class="col-6">
+                <button (click)="employeeClass('bg-warning')">Yellow</button>
+                <button (click)="employeeClass('bg-danger')">Red</button>
+            </div>
+            <div class="col-6" [ngClass]="employeedivCSS">
+                Employee Div Class         
+            </div>   
+        </div>
+        <br>
+        <div class="row">
+            <h6>4. Apply class conditinally on click of checkbox using turnary oprator </h6>
+            <div class="col-6">
+                <input type="checkbox" name="IsActiveClass" [(ngModel)]="IsActiveClass" >- {{IsActiveClass}}
+            </div>
+            <div class="col-6" [ngClass]="IsActiveClass == true? 'bg-info':'bg-primary'">
+                Is Active Div Class         
+            </div>   
+        </div>
+    </div>
+</div>
+   

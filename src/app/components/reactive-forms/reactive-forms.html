@@ -1,0 +1,119 @@
+    <div class="container mt-5">
+      <div class="row">
+        <!-- Data Table -->
+        <div [ngClass]="isActiveSidePannel == true ? 'col-md-8' : 'col-md-12'">
+          <div class="card">
+            <div class="card-header p-3">
+              <div class="row">
+                <div class="col-6">
+                  <h4>Complaint Users</h4>
+                </div>
+                <div class="col-6 text-end">
+                  <button class="btn btn-success mb-3" (click)="OpenSidePannel()">Add New User</button>
+                </div>
+              </div>              
+            </div>
+            <div class="card-body">              
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>User Name</th>
+                    <th>Email Id</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let user of ComplaintUsers; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ user.fullName }}</td>
+                    <td>{{ user.userName }}</td>
+                    <td>{{ user.emailId }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>
+                      <button class="btn btn-warning btn-sm" (click)="EditComplaintUsers(user)">Edit</button>
+                      <button class="btn btn-danger btn-sm" (click)="DeleteComplaintUsers(user.userId)">Delete</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add/Edit Panel -->
+         @if(isActiveSidePannel == true){
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header p-3">
+                <div class="row">
+                    <div class="col-8">
+                        @if(arrComplaint.userId == 0){<h4>Add User</h4>}@else{<h4>Edit User</h4>}
+                    </div>
+              
+                    <div class="col-4 text-end">
+                       <button class="btn btn-danger mb-3" (click)="OpenSidePannel()">Close (X)</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+              <form [formGroup]="userForm">
+                <div class="form-group">
+                  <label for="userName">User Name</label>
+                  <input type="text" id="userName"  formControlName="userName"  class="form-control"  name="userName" />
+                 
+                    @if(userForm.controls['userName'].touched){
+                         <div class="text-danger">
+                            @if(userForm.controls['userName'].errors?.['required']){
+                             <span>This is Required!</span>
+                            }
+                            @if(userForm.controls['userName'].errors?.['minLength']){
+                                <span>minimum 3 char is required</span>
+                            }
+                         </div>
+
+                    }
+                    
+                </div>
+                <div class="form-group">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName"  class="form-control"  formControlName="fullName" required />
+                  
+                </div>
+                <div class="form-group">
+                  <label for="emailId">Email Id</label>
+                  <input type="text" id="emailId"  class="form-control"  formControlName="emailId" required />
+                 
+                </div>
+                <div class="form-group">
+                  <label for="role">Role</label>
+                  <input type="text" id="role"  class="form-control"  formControlName="role" required />
+                </div>
+                <div class="form-group">
+                  <label for="password">Password</label>
+                  <input type="password" id="password" class="form-control"  formControlName="password" required />
+                  
+                </div>   
+                @if(arrComplaint.userId == 0){
+                 <button type="submit" class="btn btn-primary mt-3" (click)="CreateNewComplaintUser()">
+                  Save
+                </button> 
+                }@else{
+                  <button type="submit" class="btn btn-primary mt-3" (click)="UpdateComplaintUser()">
+                  Update
+                </button>
+                }                
+                
+                <button type="button" class="btn btn-danger mt-3">
+                  Cancel
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
